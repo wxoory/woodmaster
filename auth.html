@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Авторизація - WoodMaster</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1 class="neon-text">WoodMaster</h1>
+        <nav>
+            <a href="index.html">Головна</a>
+        </nav>
+    </header>
+
+    <main class="fade-in">
+        <section class="card form-container" style="max-width: 450px; margin: 0 auto;">
+            <h2 id="form-title">Вхід у систему</h2>
+            
+            <div class="admin-form">
+                <div class="form-group">
+                    <label>Логін:</label>
+                    <input type="text" id="username" required>
+                </div>
+                
+                <div class="form-group">
+                    <label>Пароль:</label>
+                    <input type="password" id="password" required style="width: 100%; padding: 12px; background: var(--bg-main); border: 1px solid var(--border-color); border-radius: 6px; color: white;">
+                </div>
+
+                <div class="form-actions" style="display: flex; flex-direction: column; gap: 10px;">
+                    <button onclick="authAction()" class="btn btn-primary" id="main-btn">Увійти</button>
+                    <button onclick="toggleForm()" class="btn" id="secondary-btn" style="background: none; border: none; color: var(--text-muted); font-size: 0.9rem;">Немає аккаунту? Реєстрація</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer><p>&copy; 2026 WoodMaster</p></footer>
+    <script src="auth.js"></script>
+</body>
+</html>

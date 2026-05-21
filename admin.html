@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Адмін-панель</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1 class="neon-text">Панель керування</h1>
+        <nav>
+            <a href="index.html">Повернутися на сайт</a>
+            <a href="#" onclick="logout()" style="color: var(--danger); margin-left: 20px;">Вийти</a>
+        </nav>
+    </header>
+
+    <main class="fade-in">
+        <section class="card">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                <h3 style="margin-bottom: 0;">Поточні замовлення</h3>
+                <button type="button" class="btn btn-primary" onclick="openOrderModal()" style="border-radius: 50%; width: 40px; height: 40px; padding: 0; display: inline-flex; align-items: center; justify-content: center; font-size: 1.7rem; line-height: 0; padding-bottom: 4px;">+</button>
+            </div>
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>№</th>
+                            <th>Тип меблів</th>
+                            <th>Матеріал</th>
+                            <th>Клієнт</th>
+                            <th>Статус</th>
+                            <th>Дії</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="card">
+            <h3>Керування каталогом товарів</h3>
+            <div class="table-container">
+                <table id="products-admin-table">
+                    <thead>
+                        <tr>
+                            <th>Назва виробу</th>
+                            <th>Категорія</th> 
+                            <th>Ціна</th>
+                            <th>Опис</th>
+                            <th>Дії</th>
+                        </tr>
+                    </thead>
+                    <tbody id="products-table-body">
+                        </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="card">
+            <h3>Додати новий виріб у каталог</h3>
+            <form class="admin-form">
+                <div class="form-group">
+                    <label>Назва виробу:</label>
+                    <input type="text" name="item_name" required>
+                </div>
+                
+                <div class="form-group">
+                    <label>Категорія:</label>
+                    <select name="category">
+                        <option value="kitchen">Кухня</option>
+                        <option value="bedroom">Спальня</option>
+                        <option value="office">Офіс</option>
+                        <option value="living_room">Вітальня</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label>Опис моделі та матеріалів:</label>
+                    <textarea name="desc" rows="4" placeholder="Введіть деталі тут..."></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label>Ціна замовлення:</label>
+                    <input type="number" name="price" min="0">
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">Опублікувати</button>
+                    <button type="reset" class="btn btn-secondary">Очистити</button>
+                </div>
+            </form>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 WoodMaster</p>
+    </footer>
+
+    <div id="order-modal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.85); z-index: 2000; align-items: center; justify-content: center; backdrop-filter: blur(5px);">
+        <div class="card" style="max-width: 500px; width: 100%; margin: 20px; position: relative; border: 1px solid #00f3ff; box-shadow: 0 0 25px rgba(0, 243, 255, 0.2); background: #111;">
+            <span onclick="closeOrderModal()" style="position: absolute; top: 15px; right: 20px; cursor: pointer; color: #888; font-size: 1.8rem; transition: color 0.2s;" onmouseover="this.style.color='#ff0040'" onmouseout="this.style.color='#888'">&times;</span>
+            <h3 style="margin-bottom: 25px; color: #fff; text-shadow: 0 0 10px rgba(0, 243, 255, 0.3);">Створити нове замовлення</h3>
+            
+            <form id="modal-order-form" class="admin-form">
+                <div class="form-group">
+                    <label style="color: #e0e0e0;">Тип меблів / Виріб:</label>
+                    <input type="text" id="modal-order-type" required placeholder="Наприклад: Стіл обідній лофт" style="background: #1a1a1a; color: #fff; border: 1px solid #333; padding: 10px; border-radius: 6px; width: 100%;">
+                </div>
+                <div class="form-group">
+                    <label style="color: #e0e0e0;">Матеріал виготовлення:</label>
+                    <input type="text" id="modal-order-material" required placeholder="Наприклад: Масив дубу, МДФ панелі" style="background: #1a1a1a; color: #fff; border: 1px solid #333; padding: 10px; border-radius: 6px; width: 100%;">
+                </div>
+                <div class="form-group">
+                    <label style="color: #e0e0e0;">Ім'я та Прізвище клієнта:</label>
+                    <input type="text" id="modal-order-client" required placeholder="ПІБ замовника" style="background: #1a1a1a; color: #fff; border: 1px solid #333; padding: 10px; border-radius: 6px; width: 100%;">
+                </div>
+                <div class="form-group">
+                    <label style="color: #e0e0e0;">Початковий статус виконання:</label>
+                    <select id="modal-order-status" style="background: #1a1a1a; color: #fff; border: 1px solid #333; padding: 10px; border-radius: 6px; width: 100%;">
+                        <option value="Очікує">Очікує</option>
+                        <option value="В роботі">В роботі</option>
+                        <option value="Виконано">Виконано</option>
+                    </select>
+                </div>
+                <div class="form-actions" style="margin-top: 25px; display: flex; gap: 10px;">
+                    <button type="submit" class="btn btn-primary" style="flex: 1;">Зберегти замовлення</button>
+                    <button type="button" class="btn btn-secondary" onclick="closeOrderModal()" style="background: #222; color: #aaa; border: 1px solid #444;">Скасувати</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

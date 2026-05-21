@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Замовлення - WoodMaster</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1 class="neon-text">Замовити розрахунок</h1>
+        <nav>
+            <a href="index.html">Головна</a>
+            <a href="catalog.html">Каталог продукції</a>
+            <a href="order.html">Замовити розрахунок</a>
+            <a href="admin.html">Панель адміністратора</a>
+        </nav>
+    </header>
+
+    <main class="fade-in">
+        <section class="card form-container">
+            <h2>Залиште заявку</h2>
+            <p>Опишіть, які меблі вам потрібні, і ми зв'яжемося з вами для уточнення деталей.</p>
+            
+            <form class="admin-form" style="margin-top: 20px;">
+                <div class="form-group">
+                    <label>Ваше ім'я:</label>
+                    <input type="text" name="client_name" required>
+                </div>
+                
+                <div class="form-group">
+                    <label>Контактний телефон:</label>
+                    <input type="text" name="phone" placeholder="+380..." required>
+                </div>
+                
+                <div class="form-group">
+                    <label>Категорія меблів:</label>
+                    <select name="order_category" required>
+                        <option value="kitchen">Кухня</option>
+                        <option value="bedroom">Спальня</option>
+                        <option value="office">Офіс</option>
+                        <option value="living_room">Вітальня</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Що вас цікавить?</label>
+                    <textarea name="details" rows="5" placeholder="Наприклад: потрібен стіл для вітальні 180х90 см..." required></textarea>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">Відправити заявку</button>
+                </div>
+            </form>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 WoodMaster</p>
+    </footer>
+<script src="script.js"></script>
+</body>
+</html>
